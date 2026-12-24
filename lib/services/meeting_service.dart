@@ -14,6 +14,10 @@ class MeetingService {
     return MeetingRoom.fromJson(await apiGet('/meetings/$meetingId/room'));
   }
 
+  Future<MeetingSaved> create(Map<String, dynamic> body) async {
+    return MeetingSaved.fromJson(await apiPost('/meetings', body));
+  }
+
   Future<void> start(String meetingId) async {
     await apiPost('/meetings/$meetingId/start', {'simulate': false});
   }

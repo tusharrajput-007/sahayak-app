@@ -41,11 +41,12 @@ dynamic readData(http.Response response) {
 
   Map<String, dynamic> body = jsonDecode(response.body);
 
-  if (response.statusCode != 200) {
-    // A form error names the field that is wrong; show that instead of the general message
+  // 200 = OK, 201 = created
+  if (response.statusCode != 200 && response.statusCode != 201) {
+    // A form error names each field that is wrong; show those instead of the general message
     Map<String, dynamic>? fields = body['error']['fields'];
     if (fields != null && fields.isNotEmpty) {
-      throw Exception(fields.values.first);
+      throw Exception(fields.values.join('\n'));
     }
     throw Exception(body['error']['message']);
   }

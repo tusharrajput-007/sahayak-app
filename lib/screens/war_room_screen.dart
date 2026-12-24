@@ -73,7 +73,9 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
   void openMeetings() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const MeetingsScreen()),
+      MaterialPageRoute(
+        builder: (context) => MeetingsScreen(user: widget.user),
+      ),
     );
   }
 

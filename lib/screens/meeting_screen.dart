@@ -11,6 +11,7 @@ import 'package:sahayak/meeting_constants.dart';
 import 'package:sahayak/models/meeting.dart';
 import 'package:sahayak/screens/login_screen.dart';
 import 'package:sahayak/services/meeting_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MeetingScreen extends StatefulWidget {
   final String meetingId;
@@ -106,6 +107,22 @@ class _MeetingScreenState extends State<MeetingScreen> {
     setState(() => isBusy = false);
   }
 
+  void join(String link) async {
+    bool opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(link),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text(kCannotOpenLink)));
+    }
+  }
+
   void reject(Suggestion suggestion) async {
     String? reason = await showDialog<String>(
       context: context,
@@ -142,6 +159,11 @@ class _MeetingScreenState extends State<MeetingScreen> {
         padding: const EdgeInsets.all(12.0),
         children: [
           MeetingInfoCard(room: room),
+          if (room.videoLink != null)
+            ElevatedButton(
+              onPressed: () => join(room.videoLink!),
+              child: const Text('Join'),
+            ),
           if (room.canStart)
             ElevatedButton(
               onPressed: isBusy

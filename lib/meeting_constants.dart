@@ -38,3 +38,36 @@ const kNoneApproved = 'None approved yet';
 const kNoOwner = 'No owner';
 
 const kNoVideoLink = 'No video link';
+
+const kMeetingsCreatePermission = 'meetings:create';
+
+const kVideoProvider = 'GOOGLE_MEET';
+
+const kDefaultMeetingLength = Duration(hours: 1);
+
+const kDatePickerRange = Duration(days: 365);
+
+const kTitleMaxLength = 255;
+
+const kTitleRequired = 'Title is required.';
+
+const kStateRequired = 'State is required.';
+
+const kDisasterTypeRequired = 'Type of disaster is required.';
+
+const kEndAfterStart = 'End must be after start.';
+
+const kAddMember = 'Add at least one member.';
+
+const kSelectStateFirst = 'Select a state to see its users.';
+
+const kNoUsers = 'No active users found.';
+
+const kNobodyNotified = 'Nobody new was notified.';
+
+const kMeetingScheduled = 'Meeting scheduled.';
+
+const kMeetLinkFailed =
+    'Meeting created, but the Google Meet link could not be created.';
+
+const kCannotOpenLink = 'Could not open the meeting link.';

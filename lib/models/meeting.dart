@@ -1,3 +1,5 @@
+import 'package:sahayak/meeting_constants.dart';
+
 class Meeting {
   final String id;
   final String title;
@@ -124,5 +126,41 @@ class MeetingRoom {
       canEnd: json['can']['end'],
       canReview: json['can']['review'],
     );
+  }
+}
+
+class MeetingSaved {
+  final String id;
+  final int notifiedPeople;
+  final List<String> notifiedChannels;
+  final String? videoFailed;
+
+  MeetingSaved({
+    required this.id,
+    required this.notifiedPeople,
+    required this.notifiedChannels,
+    required this.videoFailed,
+  });
+
+  factory MeetingSaved.fromJson(Map<String, dynamic> json) {
+    return MeetingSaved(
+      id: json['id'],
+      notifiedPeople: json['notified']['people'],
+      notifiedChannels: List<String>.from(json['notified']['channels']),
+      videoFailed: json['videoFailed'],
+    );
+  }
+
+  // "7 people notified by Email and SMS.", as the web says it
+  String notifiedText() {
+    if (notifiedPeople == 0) {
+      return kNobodyNotified;
+    }
+    String who =
+        '$notifiedPeople ${notifiedPeople == 1 ? 'person' : 'people'} notified';
+    if (notifiedChannels.isEmpty) {
+      return '$who in SAHAYAK.';
+    }
+    return '$who by ${notifiedChannels.join(' and ')}.';
   }
 }

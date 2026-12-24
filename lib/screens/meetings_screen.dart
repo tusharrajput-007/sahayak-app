@@ -4,12 +4,16 @@ import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/constants.dart';
 import 'package:sahayak/meeting_constants.dart';
 import 'package:sahayak/models/meeting.dart';
+import 'package:sahayak/models/user.dart';
 import 'package:sahayak/screens/login_screen.dart';
+import 'package:sahayak/screens/meeting_form_screen.dart';
 import 'package:sahayak/screens/meeting_screen.dart';
 import 'package:sahayak/services/meeting_service.dart';
 
 class MeetingsScreen extends StatefulWidget {
-  const MeetingsScreen({super.key});
+  final User user;
+
+  const MeetingsScreen({super.key, required this.user});
 
   @override
   State<MeetingsScreen> createState() => _MeetingsScreenState();
@@ -57,22 +61,49 @@ class _MeetingsScreenState extends State<MeetingsScreen> {
     loadMeetings();
   }
 
-  void openMeeting(Meeting meeting) async {
+  void openMeeting(String meetingId) async {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => MeetingScreen(meetingId: meeting.id),
+        builder: (context) => MeetingScreen(meetingId: meetingId),
       ),
     );
     // The meeting may have been started or ended there
     loadMeetings();
   }
 
+  void openForm() async {
+    MeetingSaved? saved = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const MeetingFormScreen()),
+    );
+    // null means the user went back without saving
+    if (saved == null || !mounted) return;
+
+    String message = '$kMeetingScheduled ${saved.notifiedText()}';
+    if (saved.videoFailed != null) {
+      message = '$kMeetLinkFailed ${saved.notifiedText()}';
+    }
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+    openMeeting(saved.id);
+  }
+
   @override
   Widget build(BuildContext context) {
+    bool canCreate = widget.user.permissions.contains(
+      kMeetingsCreatePermission,
+    );
+
     return Scaffold(
       appBar: AppBar(title: const Text('Meetings')),
       body: buildBody(),
+      floatingActionButton: canCreate
+          ? FloatingActionButton(
+              onPressed: openForm,
+              child: const Icon(Icons.add),
+            )
+          : null,
     );
   }
 
@@ -100,7 +131,7 @@ class _MeetingsScreenState extends State<MeetingsScreen> {
               ),
             ),
           for (Meeting meeting in meetings)
-            MeetingTile(meeting: meeting, onTap: () => openMeeting(meeting)),
+            MeetingTile(meeting: meeting, onTap: () => openMeeting(meeting.id)),
         ],
       ),
     );
