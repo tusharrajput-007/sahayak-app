@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sahayak/components/district_tile.dart';
 import 'package:sahayak/components/incident_header.dart';
 import 'package:sahayak/components/number_card.dart';
+import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/constants.dart';
 import 'package:sahayak/models/user.dart';
 import 'package:sahayak/models/war_room.dart';
 import 'package:sahayak/screens/login_screen.dart';
+import 'package:sahayak/screens/meetings_screen.dart';
 import 'package:sahayak/services/auth_service.dart';
 import 'package:sahayak/services/war_room_service.dart';
 
@@ -65,9 +67,13 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
 
   void goToLogin(String message) {
     if (!mounted) return;
-    Navigator.pushReplacement(
+    openLoginScreen(context, message);
+  }
+
+  void openMeetings() {
+    Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => LoginScreen(message: message)),
+      MaterialPageRoute(builder: (context) => const MeetingsScreen()),
     );
   }
 
@@ -77,6 +83,7 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
       appBar: AppBar(
         title: const Text('War Room'),
         actions: [
+          IconButton(icon: const Icon(Icons.groups), onPressed: openMeetings),
           IconButton(icon: const Icon(Icons.logout), onPressed: logout),
         ],
       ),
@@ -90,16 +97,7 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
     }
 
     if (errorMessage.isNotEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(errorMessage, style: kErrorStyle),
-            kFieldGap,
-            ElevatedButton(onPressed: tryAgain, child: const Text('Try again')),
-          ],
-        ),
-      );
+      return RetryMessage(message: errorMessage, onRetry: tryAgain);
     }
 
     return RefreshIndicator(

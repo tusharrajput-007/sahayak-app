@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-const kBaseUrl = 'https://sahayak-tushar.internal.veldev.com/api';
+const kBaseUrl = String.fromEnvironment(
+  'API_BASE_URL',
+  defaultValue: 'https://sahayak-tushar.internal.veldev.com/api',
+);
 
 const kAppColour = Colors.indigo;
 

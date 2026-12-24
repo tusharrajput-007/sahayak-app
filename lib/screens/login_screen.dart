@@ -146,3 +146,12 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
+// Clears every open screen so Back cannot return to a screen that needs a login
+void openLoginScreen(BuildContext context, String message) {
+  Navigator.pushAndRemoveUntil(
+    context,
+    MaterialPageRoute(builder: (context) => LoginScreen(message: message)),
+    (route) => false,
+  );
+}
