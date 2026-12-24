@@ -13,6 +13,12 @@ class LookupService {
   Future<List<LookupItem>> getUsers(String stateId) =>
       getLookup('/lookups/users?stateId=$stateId');
 
+  Future<List<LookupItem>> getDepartments(String stateId) =>
+      getLookup('/lookups/departments?stateId=$stateId');
+
+  Future<List<LookupItem>> getDistricts(String stateId) =>
+      getLookup('/lookups/districts?stateId=$stateId');
+
   Future<List<LookupItem>> getEditors(String stateId) =>
       getLookup('/meetings/editors?stateId=$stateId');
 

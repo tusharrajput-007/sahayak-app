@@ -8,6 +8,7 @@ import 'package:sahayak/models/user.dart';
 import 'package:sahayak/models/war_room.dart';
 import 'package:sahayak/screens/login_screen.dart';
 import 'package:sahayak/screens/meetings_screen.dart';
+import 'package:sahayak/screens/tasks_screen.dart';
 import 'package:sahayak/services/auth_service.dart';
 import 'package:sahayak/services/war_room_service.dart';
 
@@ -79,13 +80,31 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
     );
   }
 
+  void openTasks(Incident incident) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            TasksScreen(user: widget.user, incident: incident),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    Incident? incident = warRoom?.incident;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('War Room'),
         actions: [
           IconButton(icon: const Icon(Icons.groups), onPressed: openMeetings),
+          // Tasks belong to an operation center, so no button without one
+          if (incident != null)
+            IconButton(
+              icon: const Icon(Icons.task_alt),
+              onPressed: () => openTasks(incident),
+            ),
           IconButton(icon: const Icon(Icons.logout), onPressed: logout),
         ],
       ),

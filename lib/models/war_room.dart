@@ -1,4 +1,6 @@
 class Incident {
+  final String id;
+  final String stateId;
   final String code;
   final String name;
   final String stateName;
@@ -9,6 +11,8 @@ class Incident {
   final String? openedByName;
 
   Incident({
+    required this.id,
+    required this.stateId,
     required this.code,
     required this.name,
     required this.stateName,
@@ -21,6 +25,8 @@ class Incident {
 
   factory Incident.fromJson(Map<String, dynamic> json) {
     return Incident(
+      id: json['id'],
+      stateId: json['stateId'],
       code: json['code'] ?? '',
       name: json['name'],
       stateName: json['stateName'],

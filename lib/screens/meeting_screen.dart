@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayak/components/meeting_info_card.dart';
-import 'package:sahayak/components/reject_dialog.dart';
+import 'package:sahayak/components/text_dialog.dart';
 import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/components/suggestion_tile.dart';
 import 'package:sahayak/components/transcript_line_text.dart';
@@ -126,7 +126,13 @@ class _MeetingScreenState extends State<MeetingScreen> {
   void reject(Suggestion suggestion) async {
     String? reason = await showDialog<String>(
       context: context,
-      builder: (context) => RejectDialog(suggestionText: suggestion.text),
+      builder: (context) => TextDialog(
+        title: 'Reject suggestion',
+        message: suggestion.text,
+        label: 'Reason (optional)',
+        buttonText: 'Reject',
+        maxLength: kRejectReasonMaxLength,
+      ),
     );
     // null means the user pressed Cancel
     if (reason == null) return;
