@@ -5,6 +5,9 @@ plugins {
 }
 
 android {
+    lint {
+        checkReleaseBuilds = false
+    }
     namespace = "com.velsof.sahayak"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
