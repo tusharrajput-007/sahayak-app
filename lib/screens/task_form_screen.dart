@@ -3,6 +3,7 @@ import 'package:sahayak/components/date_time_field.dart';
 import 'package:sahayak/components/lookup_dropdown.dart';
 import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/models/lookup.dart';
 import 'package:sahayak/models/task.dart';
 import 'package:sahayak/models/war_room.dart';
@@ -129,7 +130,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   void showError(Object e, {bool onLoad = false}) {
     if (!mounted) return;
-    String message = e.toString().replaceFirst('Exception: ', '');
+    String message = errorText(e);
     if (message == kSessionEndedMessage) {
       openLoginScreen(context, message);
       return;

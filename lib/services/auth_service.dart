@@ -1,44 +1,32 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-import 'package:sahayak/constants.dart';
 import 'package:sahayak/models/user.dart';
-
-// The token from login, kept in memory and sent with every call
-String? accessToken;
+import 'package:sahayak/services/api.dart';
 
 class AuthService {
   Future<User> login(String email, String password) async {
-    http.Response response;
-    try {
-      response = await http.post(
-        Uri.parse('$kBaseUrl/auth/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email, 'password': password}),
-      );
-    } catch (e) {
-      throw Exception(kNoInternetMessage);
+    Map<String, dynamic> data = await apiPost('/auth/login', {
+      'email': email,
+      'password': password,
+    });
+    accessToken = data['accessToken'];
+    return User.fromJson(data['user']);
+  }
+
+  // Logs in again with the token saved on the phone; null means the user has to log in
+  Future<User?> restoreLogin() async {
+    await loadRefreshCookie();
+    Map<String, dynamic>? data = await refreshLogin();
+    if (data == null) {
+      return null;
     }
-
-    Map<String, dynamic> body = jsonDecode(response.body);
-
-    if (response.statusCode != 200) {
-      throw Exception(body['error']['message']);
-    }
-
-    accessToken = body['data']['accessToken'];
-    return User.fromJson(body['data']['user']);
+    return User.fromJson(data['user']);
   }
 
   Future<void> logout() async {
     try {
-      await http.post(
-        Uri.parse('$kBaseUrl/auth/logout'),
-        headers: {'Authorization': 'Bearer $accessToken'},
-      );
+      await apiPost('/auth/logout', {});
     } catch (e) {
       // Logout still happens on the phone even if the server call fails
     }
-    accessToken = null;
+    await forgetLogin();
   }
 }

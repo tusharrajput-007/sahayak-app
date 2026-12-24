@@ -3,6 +3,7 @@ import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/components/task_info_card.dart';
 import 'package:sahayak/components/text_dialog.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/formatters.dart';
 import 'package:sahayak/models/task.dart';
 import 'package:sahayak/screens/login_screen.dart';
@@ -75,7 +76,7 @@ class _TaskScreenState extends State<TaskScreen> {
   // Before the task has loaded the error fills the screen, after that it shows in a SnackBar
   void showError(Object e) {
     if (!mounted) return;
-    String message = e.toString().replaceFirst('Exception: ', '');
+    String message = errorText(e);
     if (message == kSessionEndedMessage) {
       openLoginScreen(context, message);
       return;

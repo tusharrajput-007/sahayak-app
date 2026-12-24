@@ -7,6 +7,7 @@ import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/components/suggestion_tile.dart';
 import 'package:sahayak/components/transcript_line_text.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/formatters.dart';
 import 'package:sahayak/meeting_constants.dart';
 import 'package:sahayak/models/meeting.dart';
@@ -53,7 +54,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      String message = e.toString().replaceFirst('Exception: ', '');
+      String message = errorText(e);
       if (message == kSessionEndedMessage) {
         openLoginScreen(context, message);
         return;
@@ -96,7 +97,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
       await loadRoom();
     } catch (e) {
       if (!mounted) return;
-      String message = e.toString().replaceFirst('Exception: ', '');
+      String message = errorText(e);
       if (message == kSessionEndedMessage) {
         openLoginScreen(context, message);
         return;

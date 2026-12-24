@@ -23,7 +23,11 @@ const kInputDecoration = InputDecoration(border: OutlineInputBorder());
 
 const kFieldGap = SizedBox(height: 16.0);
 
-const kNoInternetMessage = 'Could not reach the server. Check your internet.';
+const kSomethingWentWrongMessage = 'Something went wrong. Please try again.';
+
+const kRefreshCookieName = 'eeoc_refresh';
+
+const kRefreshCookieKey = 'refreshCookie';
 
 const kSessionEndedMessage = 'Your session has ended. Please log in again.';
 

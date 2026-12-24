@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/models/user.dart';
 import 'package:sahayak/screens/war_room_screen.dart';
 import 'package:sahayak/services/auth_service.dart';
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (e) {
       setState(() {
         isLoading = false;
-        errorMessage = e.toString().replaceFirst('Exception: ', '');
+        errorMessage = errorText(e);
       });
     }
   }
@@ -92,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 60.0),
                 const Text(
-                  'SAHYAK',
+                  'SAHAYAK',
                   textAlign: TextAlign.center,
                   style: kTitleStyle,
                 ),

@@ -4,6 +4,7 @@ import 'package:sahayak/components/incident_header.dart';
 import 'package:sahayak/components/number_card.dart';
 import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/models/user.dart';
 import 'package:sahayak/models/war_room.dart';
 import 'package:sahayak/screens/login_screen.dart';
@@ -41,7 +42,7 @@ class _WarRoomScreenState extends State<WarRoomScreen> {
         isLoading = false;
       });
     } catch (e) {
-      String message = e.toString().replaceFirst('Exception: ', '');
+      String message = errorText(e);
       if (message == kSessionEndedMessage) {
         goToLogin(message);
         return;

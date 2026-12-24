@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sahayak/components/meeting_tile.dart';
 import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/services/api.dart';
 import 'package:sahayak/meeting_constants.dart';
 import 'package:sahayak/models/meeting.dart';
 import 'package:sahayak/models/user.dart';
@@ -41,7 +42,7 @@ class _MeetingsScreenState extends State<MeetingsScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      String message = e.toString().replaceFirst('Exception: ', '');
+      String message = errorText(e);
       if (message == kSessionEndedMessage) {
         openLoginScreen(context, message);
         return;
