@@ -85,6 +85,8 @@ class MeetingRoom {
   final bool canStart;
   final bool canEnd;
   final bool canReview;
+  final bool canShare;
+  final String? minutesSentAt;
 
   MeetingRoom({
     required this.meeting,
@@ -100,6 +102,8 @@ class MeetingRoom {
     required this.canStart,
     required this.canEnd,
     required this.canReview,
+    required this.canShare,
+    required this.minutesSentAt,
   });
 
   factory MeetingRoom.fromJson(Map<String, dynamic> json) {
@@ -125,6 +129,8 @@ class MeetingRoom {
       canStart: json['can']['start'],
       canEnd: json['can']['end'],
       canReview: json['can']['review'],
+      canShare: json['can']['share'],
+      minutesSentAt: meeting['momSentAt'],
     );
   }
 }

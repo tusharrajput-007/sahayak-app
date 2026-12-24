@@ -26,6 +26,15 @@ class MeetingService {
     await apiPost('/meetings/$meetingId/end', {});
   }
 
+  // Emails the approved minutes to everyone invited; returns how many people got it
+  Future<int> sendMinutes(String meetingId) async {
+    Map<String, dynamic> data = await apiPost(
+      '/meetings/$meetingId/send-mom',
+      {},
+    );
+    return data['notified'];
+  }
+
   // The server saves these fields on approve, so send them back unchanged
   Future<void> approve(Suggestion suggestion) async {
     await apiPost('/meeting-suggestions/${suggestion.id}/approve', {

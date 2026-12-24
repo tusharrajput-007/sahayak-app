@@ -7,6 +7,7 @@ import 'package:sahayak/components/retry_message.dart';
 import 'package:sahayak/components/suggestion_tile.dart';
 import 'package:sahayak/components/transcript_line_text.dart';
 import 'package:sahayak/constants.dart';
+import 'package:sahayak/formatters.dart';
 import 'package:sahayak/meeting_constants.dart';
 import 'package:sahayak/models/meeting.dart';
 import 'package:sahayak/screens/login_screen.dart';
@@ -105,6 +106,16 @@ class _MeetingScreenState extends State<MeetingScreen> {
     }
     if (!mounted) return;
     setState(() => isBusy = false);
+  }
+
+  void sendMinutes(String meetingId) {
+    runAction(() async {
+      int people = await MeetingService().sendMinutes(meetingId);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$kMinutesSentPrefix $people people.')),
+      );
+    });
   }
 
   void join(String link) async {
@@ -206,11 +217,22 @@ class _MeetingScreenState extends State<MeetingScreen> {
               onReject: isBusy ? null : () => reject(suggestion),
             ),
           kFieldGap,
-          const Text('Decisions', style: kHeadingStyle),
+          const Text('Minutes', style: kHeadingStyle),
+          const Text('Decisions', style: kSubtitleStyle),
           buildMinutes(room.decisions),
-          kFieldGap,
-          const Text('Action items', style: kHeadingStyle),
+          const Text('Action items', style: kSubtitleStyle),
           buildMinutes(room.actions),
+          if (room.minutesSentAt != null)
+            Text(
+              '$kMinutesLastSent ${formatDateTime(room.minutesSentAt!)}',
+              style: kSmallGreyStyle,
+            ),
+          if (room.canShare &&
+              (room.decisions.isNotEmpty || room.actions.isNotEmpty))
+            ElevatedButton(
+              onPressed: isBusy ? null : () => sendMinutes(room.meeting.id),
+              child: const Text('Send minutes'),
+            ),
         ],
       ),
     );

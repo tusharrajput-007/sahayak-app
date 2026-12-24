@@ -71,3 +71,6 @@ const kMeetLinkFailed =
     'Meeting created, but the Google Meet link could not be created.';
 
 const kCannotOpenLink = 'Could not open the meeting link.';
+
+const kMinutesSentPrefix = 'Minutes sent by email to';
+const kMinutesLastSent = 'Last sent';
